@@ -1,7 +1,19 @@
-from rest_framework import viewsets
+from django.contrib.auth.models import User
+from rest_framework import generics, viewsets
+from rest_framework.permissions import AllowAny
 from .models import Task
-from .serializers import TaskSerializer
+from .serializers import TaskSerializer, UserRegistrationSerializer
+
+class RegisterView(generics.CreateAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserRegistrationSerializer
+    permission_classes = [AllowAny]
 
 class TaskViewSet(viewsets.ModelViewSet):
-    queryset = Task.objects.all().order_by('-created_at')
     serializer_class = TaskSerializer
+
+    def get_queryset(self):
+        return Task.objects.filter(owner=self.request.user).order_by('-created_at')
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
