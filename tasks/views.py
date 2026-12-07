@@ -11,6 +11,9 @@ class RegisterView(generics.CreateAPIView):
 
 class TaskViewSet(viewsets.ModelViewSet):
     serializer_class = TaskSerializer
+    filterset_fields = ['completed', 'priority']
+    search_fields = ['title', 'description']
+    ordering_fields = ['created_at', 'due_date', 'priority']
 
     def get_queryset(self):
         return Task.objects.filter(owner=self.request.user).order_by('-created_at')
