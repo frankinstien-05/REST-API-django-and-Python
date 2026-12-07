@@ -4,10 +4,12 @@ from rest_framework.permissions import AllowAny
 from .models import Task
 from .serializers import TaskSerializer, UserRegistrationSerializer
 
+
 class RegisterView(generics.CreateAPIView):
     queryset = User.objects.all()
     serializer_class = UserRegistrationSerializer
     permission_classes = [AllowAny]
+
 
 class TaskViewSet(viewsets.ModelViewSet):
     serializer_class = TaskSerializer
